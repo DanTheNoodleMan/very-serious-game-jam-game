@@ -23,11 +23,9 @@
 [ext_resource type="Resource" uid="uid://b6y7spiycno0s" path="res://resources/enemies/ceo.tres" id="10_nwi2s"]
 [ext_resource type="Resource" uid="uid://3mdvbve1jj5q" path="res://resources/enemies/chief_empathy_officer.tres" id="10_ognr1"]
 [ext_resource type="AudioStream" uid="uid://bmposl86audei" path="res://assets/sounds/lose/game_over_2.ogg" id="10_rbecj"]
-[ext_resource type="Texture2D" uid="uid://cplpsa1rtn0di" path="res://assets/ui/mic_off.png" id="10_y04i6"]
 [ext_resource type="Texture2D" uid="uid://csite2sa0gul7" path="res://assets/ui/talking_border.png" id="11_b4bhy"]
 [ext_resource type="AudioStream" uid="uid://4btcaotcg4eq" path="res://assets/sounds/win/victory_1.ogg" id="11_d3gqo"]
 [ext_resource type="PackedScene" uid="uid://twq2fsikmerm" path="res://scenes/slot_machine.tscn" id="11_ji6bj"]
-[ext_resource type="Texture2D" uid="uid://dqdq1268rbgwc" path="res://assets/ui/layout_6.png" id="11_tm7qj"]
 [ext_resource type="Resource" uid="uid://cprjdjskyhrmx" path="res://resources/enemies/finance_bro.tres" id="11_tmhp8"]
 [ext_resource type="AudioStream" uid="uid://c0yevdv3rcbxr" path="res://assets/sounds/win/victory_music.ogg" id="12_d3gqo"]
 [ext_resource type="AudioStream" uid="uid://mp0cg8n3wx1r" path="res://assets/sounds/PixelJazz_Loop.ogg" id="13_pmb0h"]
@@ -44,19 +42,27 @@
 [ext_resource type="Script" uid="uid://d1h2n04vt3n1v" path="res://resources/relics/relic_data.gd" id="19_vavxu"]
 [ext_resource type="Texture2D" uid="uid://pgxqjkw8j6qs" path="res://assets/ui/buttons/button_disabled_2.png" id="20_aora4"]
 [ext_resource type="Script" uid="uid://b2lbvjoxd7k47" path="res://resources/relics/relics_effects/perfect_shield_absorb_relic.gd" id="21_4crr8"]
-[ext_resource type="Texture2D" uid="uid://cw4sk3bjuf1hk" path="res://assets/ui/panels/panel_6.png" id="21_60sab"]
+[ext_resource type="Texture2D" uid="uid://mquqpas2cw40" path="res://assets/ui/desk_bg.png" id="21_mtj2k"]
 [ext_resource type="Texture2D" uid="uid://dkmk53d5mjic0" path="res://assets/ui/panels/player_cam_4.png" id="22_aora4"]
+[ext_resource type="Texture2D" uid="uid://cqgmwldry7ioq" path="res://assets/ui/panels/player_machine_main.png" id="22_chs6y"]
+[ext_resource type="Texture2D" uid="uid://nt7s5kofjntg" path="res://assets/ui/panels/player_machine_main_2.png" id="23_0acld"]
+[ext_resource type="Texture2D" uid="uid://dt413gmcxfjpw" path="res://assets/ui/panels/player_machine_top_text.png" id="23_vavxu"]
 [ext_resource type="Script" uid="uid://cv3hts36fy0q2" path="res://scripts/ui/combat_vfx.gd" id="30_o0r20"]
 [ext_resource type="Texture2D" uid="uid://bhbcxs2joq34h" path="res://assets/player/player_idle_hat.png" id="31_8o0a2"]
 [ext_resource type="Script" uid="uid://cfwhtr2tx5jgs" path="res://scripts/ui/combat_ui.gd" id="33_iws8m"]
 [ext_resource type="Texture2D" uid="uid://ckrg3xokkc1d" path="res://assets/ui/panels/agenda_panel.png" id="34_60sab"]
 [ext_resource type="Script" uid="uid://c7ug25uvefd4c" path="res://scripts/ui/agenda_area.gd" id="34_gkwxr"]
 [ext_resource type="PackedScene" uid="uid://qvgtwnrcvw7m" path="res://scenes/combo_entry.tscn" id="35_kpklt"]
+[ext_resource type="Shader" uid="uid://c45p8aabyhtla" path="res://shaders/crt.gdshader" id="36_4crr8"]
+[ext_resource type="Texture2D" uid="uid://dtjhagnv4xndc" path="res://assets/ui/panels/text_screen_reflection.png" id="37_402xp"]
+[ext_resource type="Shader" uid="uid://cyprfe0abiad" path="res://shaders/crt2.gdshader" id="37_mtj2k"]
 [ext_resource type="Script" uid="uid://57ie8umjxy6y" path="res://scripts/pool_roster.gd" id="38_8o0a2"]
 [ext_resource type="Script" uid="uid://duxj3ox7eyota" path="res://scripts/upgrade_display.gd" id="38_f4pwu"]
 [ext_resource type="Texture2D" uid="uid://cxtc11chnjuw7" path="res://assets/player/player_victory_hat.png" id="38_rbecj"]
 [ext_resource type="Script" uid="uid://cu4s7j7675ht2" path="res://scripts/utils/camera_shake.gd" id="41_r20up"]
+[ext_resource type="Texture2D" uid="uid://cfefux0g3x8ih" path="res://assets/ui/panels/combat_buttons_panel.png" id="42_402xp"]
 [ext_resource type="Texture2D" uid="uid://d1wadlytwoqw7" path="res://assets/ui/panels/pattern.png" id="48_v24qm"]
+[ext_resource type="Texture2D" uid="uid://dreyrmr2bbfut" path="res://assets/ui/reel_border.png" id="63_mgk0s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvcst"]
 atlas = ExtResource("15_v24qm")
@@ -145,6 +151,64 @@ status_name = "pe"
 metadata/_custom_type_script = "uid://b2lbvjoxd7k47"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7gog2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vavxu"]
+shader = ExtResource("36_4crr8")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.3370000160075
+shader_parameter/scanlines_width = 0.0
+shader_parameter/grille_opacity = 0.050000002375
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/pixelate = true
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 0.10000000149012
+shader_parameter/distort_intensity = 0.0
+shader_parameter/noise_opacity = 0.0
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.0
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.046000002185
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tdtfe"]
+shader = ExtResource("37_mtj2k")
+shader_parameter/resolution = Vector2(320, 320)
+shader_parameter/scan_line_amount = 0.5930000281675
+shader_parameter/warp_amount = 0.05
+shader_parameter/vignette_amount = 0.25600001216
+shader_parameter/vignette_intensity = 0.446000021185
+shader_parameter/grille_amount = 0.05
+shader_parameter/brightness_boost = 1.2730000129675
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i3213"]
+shader = ExtResource("36_4crr8")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.126000005985
+shader_parameter/scanlines_width = 0.146000006935
+shader_parameter/grille_opacity = 0.282000013395
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 15.0
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.16400000779
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.030000001425
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.09
+shader_parameter/vignette_opacity = 0.226000010735
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjccv"]
 atlas = ExtResource("31_8o0a2")
@@ -365,15 +429,50 @@ grow_vertical = 2
 color = Color(0.05490196, 0.09019608, 0.17254902, 1)
 
 [node name="Background" type="TextureRect" parent="." unique_id=2117441887]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 197.0
+offset_bottom = 61.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("11_tm7qj")
+texture = ExtResource("21_mtj2k")
+
+[node name="PlayerMachineBG" type="TextureRect" parent="." unique_id=2082772524]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("22_chs6y")
+
+[node name="PlayerMachineBG2" type="TextureRect" parent="." unique_id=436397600]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("23_0acld")
 
 [node name="HoldTutorialLabel" type="RichTextLabel" parent="." unique_id=1255642044]
+z_index = 5
 clip_contents = false
 layout_mode = 1
 anchors_preset = -1
@@ -404,10 +503,10 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 193.0
+offset_left = 19.0
 offset_top = 14.0
 offset_right = -16.0
-offset_bottom = 208.0
+offset_bottom = 216.0
 grow_horizontal = 2
 script = ExtResource("3_ji6bj")
 
@@ -417,7 +516,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -2.0
+offset_left = -19.0
+offset_right = 17.0
 offset_bottom = -19.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -438,16 +538,16 @@ grow_vertical = 2
 texture = ExtResource("6_kciku")
 
 [node name="EnemyPortrait" type="AnimatedSprite2D" parent="EnemyArea" unique_id=287608916]
-position = Vector2(223, 92)
+position = Vector2(302, 92)
 scale = Vector2(1.3, 1.3)
 sprite_frames = SubResource("SpriteFrames_7gog2")
 
 [node name="EnemyNameContainer" type="MarginContainer" parent="EnemyArea" unique_id=351663617]
 layout_mode = 0
-offset_left = -3.0
-offset_top = 175.0
-offset_right = 431.0
-offset_bottom = 196.0
+offset_left = 58.0
+offset_top = 135.0
+offset_right = 492.0
+offset_bottom = 156.0
 
 [node name="Nameplate" type="NinePatchRect" parent="EnemyArea/EnemyNameContainer" unique_id=1340406265]
 layout_mode = 2
@@ -460,17 +560,6 @@ patch_margin_bottom = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="EnemyArea/EnemyNameContainer" unique_id=1157661479]
 layout_mode = 2
-
-[node name="MicContainer" type="MarginContainer" parent="EnemyArea/EnemyNameContainer/HBoxContainer" unique_id=572495917]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="Mic" type="TextureRect" parent="EnemyArea/EnemyNameContainer/HBoxContainer/MicContainer" unique_id=356108596]
-layout_mode = 2
-texture = ExtResource("10_y04i6")
-expand_mode = 2
 
 [node name="NameContainer" type="MarginContainer" parent="EnemyArea/EnemyNameContainer/HBoxContainer" unique_id=1461736862]
 layout_mode = 2
@@ -533,6 +622,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TalkingBorder" type="TextureRect" parent="EnemyArea" unique_id=756266938]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -633,23 +723,51 @@ vertical_alignment = 1
 [node name="CombatVFX" type="Node" parent="." unique_id=632699271]
 script = ExtResource("30_o0r20")
 
+[node name="ComboScreen" type="TextureRect" parent="CombatVFX" unique_id=250896235]
+offset_left = 143.0
+offset_top = 208.0
+offset_right = 499.0
+offset_bottom = 241.0
+texture = ExtResource("23_vavxu")
+
 [node name="ComboLabel" type="RichTextLabel" parent="CombatVFX" unique_id=430376861]
-z_index = 50
-offset_left = 198.0
-offset_top = 230.0
-offset_right = 625.0
-offset_bottom = 256.0
+offset_left = 180.0
+offset_top = 211.0
+offset_right = 607.0
+offset_bottom = 237.0
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.1254902, 0.08235294, 0.2, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("16_qmjfx")
 theme_override_fonts/bold_font = ExtResource("16_qmjfx")
-theme_override_font_sizes/normal_font_size = 10
-theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/bold_font_size = 18
 bbcode_enabled = true
-text = "fffgf"
+text = "10BW + 20Im"
 fit_content = true
 scroll_active = false
+
+[node name="CrtEffect" type="ColorRect" parent="CombatVFX" unique_id=521115509]
+visible = false
+material = SubResource("ShaderMaterial_vavxu")
+offset_left = 158.0
+offset_top = 211.0
+offset_right = 484.0
+offset_bottom = 226.0
+
+[node name="CRT2" type="ColorRect" parent="CombatVFX" unique_id=544292775]
+material = SubResource("ShaderMaterial_tdtfe")
+offset_left = 158.0
+offset_top = 210.0
+offset_right = 482.0
+offset_bottom = 227.0
+
+[node name="ScreenReflections" type="TextureRect" parent="CombatVFX" unique_id=1639918862]
+offset_left = 157.0
+offset_top = 210.0
+offset_right = 483.0
+offset_bottom = 227.0
+texture = ExtResource("37_402xp")
 
 [node name="CombatUI" type="Control" parent="." unique_id=251974575]
 layout_mode = 1
@@ -657,10 +775,10 @@ anchor_left = 1.0
 anchor_top = 0.794
 anchor_right = 1.0
 anchor_bottom = 0.794
-offset_left = -223.0
-offset_top = -65.84
-offset_right = -132.0
-offset_bottom = 74.16
+offset_left = -141.0
+offset_top = -60.839996
+offset_right = -50.0
+offset_bottom = 79.16
 grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("33_iws8m")
@@ -671,16 +789,17 @@ slide = ExtResource("4_hv2jr")
 [node name="ButtonBackground" type="NinePatchRect" parent="CombatUI" unique_id=502633575]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.21400002
-anchor_right = 1.187
-anchor_bottom = 0.82900006
-offset_top = 0.0399971
-offset_right = -0.01700592
-offset_bottom = -0.060005188
-texture = ExtResource("21_60sab")
-patch_margin_left = 10
+anchor_left = -0.231
+anchor_top = 0.11400001
+anchor_right = 1.143
+anchor_bottom = 0.90000004
+offset_left = 1.0209999
+offset_top = 0.03999901
+offset_right = 0.9869995
+texture = ExtResource("42_402xp")
+patch_margin_left = 20
 patch_margin_top = 10
-patch_margin_right = 10
+patch_margin_right = 20
 patch_margin_bottom = 10
 
 [node name="RerollButton" type="TextureButton" parent="CombatUI" unique_id=1440483961]
@@ -757,21 +876,31 @@ text = "Lock In"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ColorRect2" type="ColorRect" parent="CombatUI" unique_id=1514640611]
+z_index = 1
+material = SubResource("ShaderMaterial_i3213")
+layout_mode = 0
+offset_left = 135.0
+offset_top = 172.0
+offset_right = 354.0
+offset_bottom = 293.0
+
 [node name="PlayerArea" type="Control" parent="." unique_id=1026676407]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 514.0
-offset_top = -125.0
-offset_right = -15.0
-offset_bottom = -14.0
+offset_left = 17.0
+offset_top = -132.0
+offset_right = -512.0
+offset_bottom = -55.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("8_obqq3")
 
 [node name="PlayerCam" type="TextureRect" parent="PlayerArea" unique_id=231918537]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -812,6 +941,7 @@ texture = ExtResource("18_xwdjj")
 expand_mode = 1
 
 [node name="PlayerNameContainer" type="MarginContainer" parent="PlayerArea" unique_id=946557039]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -831,6 +961,7 @@ patch_margin_right = 4
 patch_margin_bottom = 4
 
 [node name="PlayerPortrait" type="AnimatedSprite2D" parent="PlayerArea" unique_id=2052682189]
+visible = false
 position = Vector2(56, 51)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_lthmb")
@@ -909,17 +1040,68 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="PettyCashLabel" type="RichTextLabel" parent="PlayerArea" unique_id=2072669621]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -123.0
+offset_top = -304.0
+offset_right = -88.0
+offset_bottom = -292.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.050980393, 0.023529412, 0.09019608, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("16_qmjfx")
+theme_override_fonts/bold_font = ExtResource("16_qmjfx")
+theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/bold_font_size = 8
+bbcode_enabled = true
+text = "Cash: "
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SlotMachine" parent="." unique_id=798385911 instance=ExtResource("11_ji6bj")]
+z_index = 1
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 190.0
+offset_left = 202.0
 offset_top = 72.0
-offset_right = -450.0
+offset_right = -438.0
 offset_bottom = 72.0
 
+[node name="PoolRoster" type="Control" parent="." unique_id=79252817]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -63.0
+offset_right = 137.0
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 3
+script = ExtResource("38_8o0a2")
+
+[node name="ChipRow" type="HFlowContainer" parent="PoolRoster" unique_id=1037897]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.83100003
+anchor_bottom = 1.0
+offset_right = 0.039993286
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="AgendaArea" type="Control" parent="." unique_id=1596377603]
+visible = false
 anchors_preset = 0
 offset_right = 174.0
 offset_bottom = 360.0
@@ -999,30 +1181,14 @@ theme_override_fonts/normal_font = ExtResource("16_qmjfx")
 theme_override_fonts/bold_font = ExtResource("16_qmjfx")
 text = "Symbols"
 
-[node name="PoolRoster" type="Control" parent="AgendaArea/MarginContainer/VBoxContainer" unique_id=79252817]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 50)
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 3
-script = ExtResource("38_8o0a2")
-
-[node name="ChipRow" type="HBoxContainer" parent="AgendaArea/MarginContainer/VBoxContainer/PoolRoster" unique_id=1805548403]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="UpgradeDisplay" type="Control" parent="." unique_id=265490971]
 layout_mode = 1
 anchor_left = 0.29200003
 anchor_right = 1.0
 anchor_bottom = 0.592
-offset_left = 0.11997986
+offset_left = -92.88002
 offset_top = 14.0
+offset_right = -93.0
 offset_bottom = 7.880005
 grow_horizontal = 0
 mouse_filter = 2
@@ -1259,3 +1425,72 @@ sprite_frames = SubResource("SpriteFrames_rbecj")
 animation = &"idle"
 frame = 2
 frame_progress = 0.45865297
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=991892288]
+visible = false
+z_index = 100
+material = SubResource("ShaderMaterial_i3213")
+layout_mode = 0
+offset_left = 209.0
+offset_top = 260.0
+offset_right = 272.0
+offset_bottom = 324.0
+mouse_force_pass_scroll_events = false
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=805831479]
+visible = false
+z_index = 1
+material = SubResource("ShaderMaterial_i3213")
+layout_mode = 0
+offset_left = 283.0
+offset_top = 260.0
+offset_right = 345.0
+offset_bottom = 324.0
+mouse_force_pass_scroll_events = false
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=21103480]
+visible = false
+z_index = 100
+material = SubResource("ShaderMaterial_i3213")
+layout_mode = 0
+offset_left = 354.0
+offset_top = 262.0
+offset_right = 416.0
+offset_bottom = 322.0
+mouse_force_pass_scroll_events = false
+
+[node name="ColorRect5" type="TextureRect" parent="." unique_id=1307913408]
+visible = false
+z_index = 100
+layout_mode = 0
+offset_left = 353.0
+offset_top = 260.0
+offset_right = 419.0
+offset_bottom = 325.0
+mouse_force_pass_scroll_events = false
+texture = ExtResource("63_mgk0s")
+expand_mode = 1
+
+[node name="ColorRect6" type="TextureRect" parent="." unique_id=745699260]
+visible = false
+z_index = 100
+layout_mode = 0
+offset_left = 281.0
+offset_top = 260.0
+offset_right = 348.0
+offset_bottom = 325.0
+mouse_force_pass_scroll_events = false
+texture = ExtResource("63_mgk0s")
+expand_mode = 1
+
+[node name="ColorRect7" type="TextureRect" parent="." unique_id=1968947153]
+visible = false
+z_index = 100
+layout_mode = 0
+offset_left = 209.0
+offset_top = 260.0
+offset_right = 275.0
+offset_bottom = 325.0
+mouse_force_pass_scroll_events = false
+texture = ExtResource("63_mgk0s")
+expand_mode = 1

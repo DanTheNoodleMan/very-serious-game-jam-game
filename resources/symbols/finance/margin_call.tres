@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://r0u37w3usar3"]
+
+[ext_resource type="Texture2D" uid="uid://5h2tdlyasbsd" path="res://assets/symbols/margin_call_pixel.png" id="1_68bw4"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_u6peg"]
+
+[resource]
+script = ExtResource("1_u6peg")
+id = "margin_call"
+symbol_name = "Margin Call"
+icon = ExtResource("1_68bw4")
+department = 1
+base_impact = 6
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

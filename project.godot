@@ -37,6 +37,9 @@ window/stretch/mode="canvas_items"
 [file_customization]
 
 folder_colors={
+"res://map/": "pink",
+"res://map/tools/": "gray",
+"res://map/view/": "orange",
 "res://resources/": "blue",
 "res://resources/actions/enemy_actions/": "orange",
 "res://resources/enemies/": "red",
@@ -44,7 +47,9 @@ folder_colors={
 "res://resources/status/": "teal",
 "res://resources/status/status_effects/": "gray",
 "res://resources/symbols/": "yellow",
-"res://resources/symbols/symbols_effects/": "green",
+"res://resources/symbols/hr/": "green",
+"res://resources/symbols/sales/": "red",
+"res://resources/symbols/symbols_effects/": "pink",
 "res://resources/upgrades/": "orange"
 }
 

@@ -13,7 +13,7 @@ func apply_effect(my_index: int, ctx: BattleContext) -> void:
 		var scale = ctx.buckets[my_index].get("multiplier_scale", 1)
 		var my_power = (base_multiplier + bonus) * scale
 		
-		if ctx.board[my_index - 1].effect_type == SymbolData.EffectType.MULTIPLIER:
+		if ctx.board[my_index - 1].effect_type == SymbolData.EffectType.UTILITY:
 			target_bucket["multiplier_scale"] *= my_power
 		else:
 			target_bucket["impact"] *= my_power
@@ -34,7 +34,7 @@ func get_contextual_label(my_index: int, ctx: BattleContext) -> String:
 	if my_index == 0: return "[color=#555566]×" + str(power) + " ←" + ibm + " (miss)[/color]"
 	
 	var left = ctx.board[my_index - 1]
-	if left != null and left.effect_type == SymbolData.EffectType.MULTIPLIER:
+	if left != null and left.effect_type == SymbolData.EffectType.UTILITY:
 		if left.id == "ai": return "[color=#555566]×" + str(power) + " ←" + ibm + " (spent on " + left.symbol_name.to_upper() + ")[/color]"
 		else: return "[color=#555566]×" + str(power) + " ←" + ibm + " (wasted)[/color]"
 			

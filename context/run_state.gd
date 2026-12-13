@@ -16,16 +16,28 @@ signal relics_changed
 @export var relics: Array[RelicData] = []
 ## Per-relic data that must outlive one combat: { relic_id: { key: value } }
 @export var relic_state: Dictionary = {}
-#@export var map: MapData                  #TODO(map)
-#@export var current_node_id: int = -1
 
-static func create(starter_pool: Array[SymbolData], hp_bonus: int = 0) -> RunState:
+# Map and act config
+@export var run_seed: int = 0
+@export var act: int = 1
+@export var total_acts: int = 3
+@export var map: MapData
+
+static func create(starter_pool: Array[SymbolData], hp_bonus: int = 0, seed:= 0) -> RunState:
 	var r := RunState.new()
 	r.max_hp += hp_bonus
 	r.hp = r.max_hp
+	r.run_seed = seed if seed != 0 else randi()
 	for s in starter_pool:
 		r.symbol_pool.append(s.duplicate(true)) # deep copy so upgrades never leak between runs
 	return r
+
+func begin_act(cfg: MapConfig, act_number: int) -> void:
+	print(cfg.total_acts())
+	act = act_number
+	total_acts = cfg.total_acts()
+	max_headcount = cfg.get_act(act_number).max_headcount
+	map = MapGenerator.new().generate(cfg, act_number, run_seed)
 
 func headcount() -> int: return symbol_pool.size()
 func is_full() -> bool: return symbol_pool.size() >= max_headcount
@@ -40,15 +52,15 @@ func replace_symbol(old: SymbolData, replacement: SymbolData) -> void:
 
 
 func add_cash(amount: int) -> void:
-	print("YOO")
 	petty_cash += amount
 	cash_changed.emit(petty_cash)
-	print(petty_cash)
+	print("ADD: ", petty_cash)
 
 func spend_cash(amount: int) -> bool:
 	if petty_cash < amount: return false
 	petty_cash -= amount
 	cash_changed.emit(petty_cash)
+	print("SPEND: ", petty_cash)
 	return true
 
 func heal(amount: int) -> void:
@@ -58,6 +70,16 @@ func heal(amount: int) -> void:
 func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
 	hp_changed.emit(hp, max_hp)
+
+func get_symbols_where(pred: Callable) -> Array[SymbolData]:
+	var out: Array[SymbolData] = []
+	for s in symbol_pool:
+		if pred.call(s):
+			out.append(s)
+	return out
+
+func get_symbols_of_department(dept: SymbolData.Department) -> Array[SymbolData]:
+	return get_symbols_where(func(s): return dept == s.department)
 
 func add_symbol(s: SymbolData) -> void:
 	symbol_pool.append(s.duplicate(true))

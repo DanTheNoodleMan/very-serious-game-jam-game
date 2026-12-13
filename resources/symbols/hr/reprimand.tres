@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://b37rr3qqgmcu7"]
+
+[ext_resource type="Texture2D" uid="uid://cn4a8nd6y30kd" path="res://assets/symbols/reprimand_pixel.png" id="1_ijxlx"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_tj5r6"]
+
+[resource]
+script = ExtResource("1_tj5r6")
+id = "reprimand"
+symbol_name = "Reprimand"
+icon = ExtResource("1_ijxlx")
+department = 2
+base_impact = 6
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

@@ -6,20 +6,46 @@ extends Control
 @onready var shield_badge: TextureRect = $ShieldBadge
 @onready var shield_label: RichTextLabel = $ShieldBadge/ShieldAmount
 @onready var player_hp_label: RichTextLabel = $PlayerHPLabel
+@onready var petty_cash_label: RichTextLabel = $PettyCashLabel
 
 var current_shield: int = 0
 var _max_hp: int = 50
+var _shown_cash: int = 0
 var camera: Camera2D
 
-func setup(player_hp: int, max_hp: int) -> void:
+func setup(player_hp: int, max_hp: int, cash: int = 0) -> void:
 	hp_bar.max_value = max_hp
 	hp_bar.value = player_hp
 	_max_hp = max_hp
 	shield_badge.visible = false
 	player_portrait.play("idle")
 	_set_hp_text(player_hp)
+	_shown_cash = cash
+	_set_cash_text(cash)
 	
 	camera = get_tree().get_first_node_in_group("camera")
+
+func _set_cash_text(value: int) -> void:
+	petty_cash_label.text = "[color=#ffd060]$%d[/color]" % value
+
+func update_cash(new_cash: int) -> void:
+	if new_cash == _shown_cash:
+		return
+	var from := _shown_cash
+	_shown_cash = new_cash
+	var gained := new_cash > from
+
+	# Roll the number
+	create_tween().tween_method(_set_cash_text, from, new_cash, 0.3).set_trans(Tween.TRANS_SINE)
+
+	# Pop
+	petty_cash_label.pivot_offset = petty_cash_label.size / 2.0
+	var flash := Color(1.4, 1.4, 0.6) if gained else Color(1.5, 0.5, 0.5)
+	var t := create_tween()
+	t.tween_property(petty_cash_label, "modulate", flash, 0.05)
+	t.parallel().tween_property(petty_cash_label, "scale", Vector2(1.3, 1.3), 0.05)
+	t.chain().tween_property(petty_cash_label, "modulate", Color.WHITE, 0.2)
+	t.parallel().tween_property(petty_cash_label, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BOUNCE)
 
 func _set_hp_text(current_val: int) -> void:
 	player_hp_label.text = "[center][b]" + str(current_val) + "[/b] [color=#8899a6]/ " + str(_max_hp) + "[/color][/center]"

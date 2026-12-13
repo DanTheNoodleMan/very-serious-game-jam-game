@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://d0fayjc66ja5g"]
+
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_d5rg1"]
+[ext_resource type="Texture2D" uid="uid://b487w6pcipdse" path="res://assets/symbols/cold_call_pixel.png" id="1_ddhm4"]
+
+[resource]
+script = ExtResource("1_d5rg1")
+id = "cold_call"
+symbol_name = "Cold Call"
+icon = ExtResource("1_ddhm4")
+department = 5
+base_impact = 7
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

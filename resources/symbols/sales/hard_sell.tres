@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://dgtgynm0qhie7"]
+
+[ext_resource type="Script" uid="uid://b7adg2pg8qgdy" path="res://resources/symbols/symbols_effects/hard_sell_effect.gd" id="1_erbev"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_wg5xc"]
+[ext_resource type="Texture2D" uid="uid://sdc3mdilxift" path="res://assets/symbols/hard_sell_pixel.png" id="2_hex3w"]
+
+[sub_resource type="Resource" id="Resource_choun"]
+script = ExtResource("1_erbev")
+metadata/_custom_type_script = "uid://b7adg2pg8qgdy"
+
+[resource]
+script = ExtResource("1_wg5xc")
+id = "hard_sell"
+symbol_name = "Hard Sell"
+icon = ExtResource("2_hex3w")
+department = 5
+base_impact = 5
+effect = SubResource("Resource_choun")
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

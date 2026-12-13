@@ -36,14 +36,14 @@ func show_ui(rerolls_left: int) -> void:
 	set_buttons_active(rerolls_left)
 	if is_instance_valid(_ui_tween): _ui_tween.kill()
 	
-	position.x = _rest_x + size.x + 16.0
+	position.x = _rest_x - size.x - 16.0
 	visible = true
 	var overshoot := 6.0
 	SFXManager.play(slide, 0.0, 0.0, -10.0, 0.75, 0.0) 
 
 	_ui_tween = create_tween()
 	# Step 1: slide in and slightly past the rest position
-	_ui_tween.tween_property(self, "position:x", _rest_x - overshoot, 0.28) \
+	_ui_tween.tween_property(self, "position:x", _rest_x + overshoot, 0.28) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	# Step 2: spring back to the true rest position
 	_ui_tween.chain().tween_property(self, "position:x", _rest_x, 0.12) \
@@ -53,9 +53,12 @@ func hide_ui() -> void:
 	if not visible: return
 	if is_instance_valid(_ui_tween): _ui_tween.kill()
 	
+	var overshoot := 6.0
 	SFXManager.play(slide, 0.0, 0.0, -10.0, 1.5, 0.0) 
 	_ui_tween = create_tween()
-	_ui_tween.tween_property(self, "position:x", _rest_x + size.x + 16.0, 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_ui_tween.tween_property(self, "position:x", _rest_x + overshoot, 0.15) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_ui_tween.tween_property(self, "position:x", _rest_x - size.x - 16.0, 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	_ui_tween.tween_callback(func(): visible = false)
 
 func set_buttons_active(rerolls_left: int) -> void:

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://bncs5ji3p0mgp"]
+
+[ext_resource type="Texture2D" uid="uid://ge7lskw2ovr6" path="res://assets/symbols/sick_day_pixel.png" id="1_702c5"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_drycr"]
+
+[resource]
+script = ExtResource("1_drycr")
+id = "sick_day"
+symbol_name = "Sick Day"
+icon = ExtResource("1_702c5")
+effect_type = 2
+department = 2
+base_morale = 3
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

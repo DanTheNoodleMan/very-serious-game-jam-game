@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://b5pjwigmby0mr"]
+
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_0jm88"]
+[ext_resource type="Texture2D" uid="uid://cfatude4hcsoo" path="res://assets/symbols/crunch_time_pixel.png" id="1_8xmtk"]
+[ext_resource type="Script" uid="uid://ptqvc38v2jw8" path="res://resources/symbol_effect.gd" id="1_bl8q6"]
+[ext_resource type="Script" uid="uid://20olq1euya5k" path="res://resources/symbols/symbols_effects/self_damage_effect.gd" id="2_66p32"]
+[ext_resource type="Script" uid="uid://bdjl7bcw30ec2" path="res://resources/composite_effect.gd" id="2_fa6dm"]
+[ext_resource type="Script" uid="uid://i5atxpednnme" path="res://resources/symbols/symbols_effects/buff_others_by_type_effect.gd" id="3_byuq0"]
+
+[sub_resource type="Resource" id="Resource_66p32"]
+script = ExtResource("2_66p32")
+metadata/_custom_type_script = "uid://20olq1euya5k"
+
+[sub_resource type="Resource" id="Resource_byuq0"]
+script = ExtResource("3_byuq0")
+metadata/_custom_type_script = "uid://i5atxpednnme"
+
+[sub_resource type="Resource" id="Resource_8xmtk"]
+script = ExtResource("2_fa6dm")
+effects = Array[ExtResource("1_bl8q6")]([SubResource("Resource_66p32"), SubResource("Resource_byuq0")])
+metadata/_custom_type_script = "uid://bdjl7bcw30ec2"
+
+[resource]
+script = ExtResource("1_0jm88")
+id = "crunch_time"
+symbol_name = "Crunch Time"
+icon = ExtResource("1_8xmtk")
+department = 5
+base_impact = 3
+effect = SubResource("Resource_8xmtk")
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

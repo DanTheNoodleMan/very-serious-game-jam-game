@@ -30,7 +30,7 @@ func apply_effect(my_index: int, ctx: BattleContext) -> void:
 	var my_power = (base_multiplier + bonus) * scale
 	var src_name = ctx.board[my_index].symbol_name
 
-	if ctx.board[lowest_index] != null and ctx.board[lowest_index].effect_type == SymbolData.EffectType.MULTIPLIER:
+	if ctx.board[lowest_index] != null and ctx.board[lowest_index].effect_type == SymbolData.EffectType.UTILITY:
 		ctx.buckets[lowest_index]["multiplier_scale"] *= my_power
 	else:
 		if ctx.board[lowest_index].base_impact > 0:

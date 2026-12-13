@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://bdv2auiqncvl1"]
+
+[ext_resource type="Texture2D" uid="uid://5t4atoutndkg" path="res://assets/symbols/tax_haven.png" id="1_eys71"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_okw08"]
+
+[resource]
+script = ExtResource("1_okw08")
+id = "tax_haven"
+symbol_name = "Tax Haven"
+icon = ExtResource("1_eys71")
+effect_type = 1
+department = 1
+base_bandwidth = 7
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

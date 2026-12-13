@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://ckjs7isqj10xp"]
+
+[ext_resource type="Script" uid="uid://co1lioeyep0fp" path="res://resources/symbols/symbols_effects/gain_cash_effect.gd" id="1_1k3e1"]
+[ext_resource type="Texture2D" uid="uid://bcsgrw3oxbx03" path="res://assets/symbols/rainy_day_fund_pixel.png" id="1_5ef3q"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_ssl0m"]
+
+[sub_resource type="Resource" id="Resource_5ef3q"]
+script = ExtResource("1_1k3e1")
+gain_amount = 1
+metadata/_custom_type_script = "uid://co1lioeyep0fp"
+
+[resource]
+script = ExtResource("1_ssl0m")
+id = "rainy_day_fund"
+symbol_name = "Rainy Day Fund"
+icon = ExtResource("1_5ef3q")
+effect_type = 1
+department = 1
+base_bandwidth = 5
+effect = SubResource("Resource_5ef3q")
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

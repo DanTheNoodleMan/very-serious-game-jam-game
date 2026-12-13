@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://chtkh85pec1ts" path="res://assets/sounds/slot_spin_high.ogg" id="2_dwfc2"]
 [ext_resource type="AudioStream" uid="uid://c2hg8mnd0n5bp" path="res://assets/sounds/simple_sting.ogg" id="3_bjjkd"]
 [ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="3_knkoj"]
-[ext_resource type="Texture2D" uid="uid://dreyrmr2bbfut" path="res://assets/ui/reel_border.png" id="4_bjjkd"]
+[ext_resource type="Texture2D" uid="uid://b3jckxhc4hrbw" path="res://assets/ui/buttons/reel_border_2.png" id="4_bcb0g"]
 [ext_resource type="Texture2D" uid="uid://cpumt4hh2wob0" path="res://assets/ui/lock_symbol.png" id="5_3ucdj"]
 [ext_resource type="FontFile" uid="uid://csmid407kor44" path="res://assets/fonts/Stacked pixel.ttf" id="6_7abct"]
 [ext_resource type="Resource" uid="uid://riarammpdiml" path="res://resources/symbols/nda.tres" id="11_bcb0g"]
@@ -24,7 +24,7 @@ grow_vertical = 2
 script = ExtResource("1_nmlme")
 spin_sound = ExtResource("2_dwfc2")
 reel_thump = ExtResource("3_bjjkd")
-border_tex = ExtResource("4_bjjkd")
+border_tex = ExtResource("4_bcb0g")
 lock_tex = ExtResource("5_3ucdj")
 
 [node name="SlotMachineLogic" type="Node" parent="." unique_id=669746294]
@@ -35,9 +35,9 @@ shared_pool = Array[ExtResource("3_knkoj")]([ExtResource("12_g1le3"), ExtResourc
 
 [node name="SymbolInfoRow" type="HBoxContainer" parent="." unique_id=712919289]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 7.0
 offset_top = 62.0
-offset_right = 212.0
+offset_right = 237.0
 offset_bottom = 110.0
 theme_override_constants/separation = 12
 alignment = 1

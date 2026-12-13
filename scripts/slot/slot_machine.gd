@@ -71,7 +71,9 @@ func _build_reels() -> void:
 	# Clear out any placeholder panels in the editor
 	for child in reels_box.get_children():
 		child.queue_free()
-
+	
+	reels_box.add_theme_constant_override("separation", 16)
+	
 	# Create 3 reels dynamically
 	for i in 3:
 		info_labels[i].mouse_filter = Control.MOUSE_FILTER_STOP
@@ -136,8 +138,8 @@ func _on_reel_stopped(index: int) -> void:
 		var ctx = combat.make_battle_context(_last_results)
 		var was_held: bool = logic.held_slots[index] or not _rules[index].can_spin
 		
-		if symbol.effect != null:
-			symbol.effect.on_landed(index, was_held, ctx)
+		for e in symbol.get_effects():
+			e.on_landed(index, was_held, ctx)
 		combat.player_statuses.on_symbol_landed(index, was_held, ctx)    # relics/statuses react too
 		var popups := ctx.drain_popups()
 		

@@ -5,7 +5,6 @@ extends Control
 @onready var hp_bar: TextureProgressBar = %EnemyHPBar
 @onready var intent_label: RichTextLabel = $IntentBox/IntentLabel
 @onready var enemy_name: RichTextLabel = $EnemyNameContainer/HBoxContainer/NameContainer/EnemyName
-@onready var mic: TextureRect = $EnemyNameContainer/HBoxContainer/MicContainer/Mic
 @onready var talking_border: TextureRect = $TalkingBorder
 @onready var enemy_hp_label: RichTextLabel = %EnemyHPLabel
 @onready var shield_badge: TextureRect = get_node_or_null("ShieldBadge")
@@ -93,7 +92,6 @@ const REACTIONS_HEAVY := {
 
 @onready var reaction_label: RichTextLabel = $ReactionLabel
 
-const mic_on = preload("uid://brlf6outqe7y5")
 const mic_off = preload("uid://cplpsa1rtn0di")
 const border = preload("uid://csite2sa0gul7")
 
@@ -344,9 +342,7 @@ func play_reconnected() -> void:
 
 
 func _on_boss_turn() -> void:
-	mic.texture = mic_on
 	talking_border.visible = true
 
 func _on_player_turn() -> void:
-	mic.texture = mic_off
 	talking_border.visible = false

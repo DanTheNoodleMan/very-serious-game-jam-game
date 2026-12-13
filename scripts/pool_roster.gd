@@ -1,6 +1,6 @@
 extends Control
 
-@onready var chip_row: HBoxContainer = $ChipRow
+@onready var chip_row: HFlowContainer = $ChipRow
 var custom_font = preload("uid://csmid407kor44")
 var _scroll_tween: Tween
 

@@ -52,6 +52,11 @@ func refresh() -> void:
 		parts.append("[wave amp=2 freq=2.0][color=#55aa77][b]" + str(final_math["morale"]) + "[/b] MO[/color][/wave]")
 	if final_math["bandwidth"] > 0: 
 		parts.append("[wave amp=2 freq=2.0][color=#5588cc][b]" + str(final_math["bandwidth"]) + "[/b] BW[/color][/wave]")
+	
+	if final_math["cash_spent"] > 0: 
+		parts.append("[wave amp=2 freq=2.0][color=#5588cc][b] -" + str(final_math["cash_spent"]) + "[/b] $[/color][/wave]")
+	if final_math["cash_gain"] > 0: 
+		parts.append("[wave amp=2 freq=2.0][color=#CCA944][b] -" + str(final_math["cash_gain"]) + "[/b] $[/color][/wave]")
 		
 	var new_text = " | ".join(parts)
 	

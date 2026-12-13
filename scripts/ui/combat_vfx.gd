@@ -14,6 +14,7 @@ const STAMP_OFFSETS := [Vector2(-64, -60), Vector2(-64, 10), Vector2(-64, -60)]
 # --- Combo Announcement ---
 #-------------------------
 
+# WHERE TO EDIT/CHANGE COLOR ON UPGRADES SYMBOL VALUES
 func _update_combo_label(results: Array[SymbolData], combo: Dictionary) -> void:
 	var new_text := ""
 

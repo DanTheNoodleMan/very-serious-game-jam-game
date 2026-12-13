@@ -10,6 +10,10 @@ signal passive_damage(side: int, result: DamageResult, source: String)
 ## target: 0 = Player, 1 = Enemy
 signal popup_requested(text: String, target: int)
 
+signal next_turn_rerolls_changed(delta: int)
+
+const MAX_NEXT_TURN_REROLL_SWING := 2     # cap stacked copies rule
+
 var run: RunState
 var enemy: BossData
 var is_final_boss: bool = false
@@ -20,8 +24,12 @@ var enemy_shield := 0
 var player_shield := 0
 var turn_number: int = 0
 var rerolls_left: int = 0
+var next_turn_reroll_delta := 0
 var next_action: EnemyAction
 var ended := false
+
+var this_turn := TurnStats.new()
+var last_turn := TurnStats.new()
 
 var player_statuses := StatusContainer.new(StatusContainer.Side.PLAYER)
 var enemy_statuses := StatusContainer.new(StatusContainer.Side.ENEMY)
@@ -59,8 +67,14 @@ func end_combat(victory: bool) -> void:
 
 
 func begin_player_turn() -> void:
+	last_turn = this_turn       # a "turn" runs from one begin_player_turn to the next,
+	this_turn = TurnStats.new() # so it includes the enemy's attack in between
+
 	player_shield = 0
-	rerolls_left = player_statuses.modify_rerolls(run.base_rerolls)
+	rerolls_left = maxi(player_statuses.modify_rerolls(run.base_rerolls) + next_turn_reroll_delta, 0) #min 0 rerolls
+	next_turn_reroll_delta = 0
+	next_turn_rerolls_changed.emit(0)
+
 	next_action = enemy.pick_action(self)   # picked once, so the intent shown == what actually happens
 	player_statuses.tick_turn_start(self)
 	machine_statuses.tick_turn_start(self)
@@ -92,6 +106,7 @@ func damage_player(amount: int, true_damage := false, source := "") -> DamageRes
 	
 	player_shield = r.shield_after
 	run.take_damage(r.hp_damage)
+	this_turn.hp_lost += r.hp_damage
 	r.source = source
 	
 	# If an attack was attempted at all, relics see the result, relics decide themselves to check whatever they want
@@ -118,6 +133,7 @@ func add_player_shield(n: int) -> void: player_shield += n
 func add_enemy_shield(n: int) -> void: enemy_shield += n
 func heal_player(n: int) -> void: run.heal(n)
 func heal_enemy(n: int) -> void: enemy_hp = mini(enemy_hp + n, enemy_max_hp)
+
  
 func _resolve_damage(amount: int, shield: int, true_damage: bool) -> DamageResult:
 	var r := DamageResult.new()
@@ -155,7 +171,20 @@ func get_symbol_bonus_sources(sym: SymbolData, stat: String) -> Dictionary:
 		return _symbol_bonuses[sym][stat]
 	return {}
 
- 
+# ---- Cash ------------------------------------------------------------------
+func gain_cash(n: int) -> void: run.add_cash(n)
+func spend_cash(n: int) -> void: run.spend_cash(n)
+
+# ---- Pool ------------------------------------------------------------------
+func get_pool() -> Array[SymbolData]:
+	return run.symbol_pool.duplicate() #create a shallow copy so effects cant sneakily mutate the pool
+
+func get_pool_where(pred: Callable) -> Array[SymbolData]:
+	return run.get_symbols_where(pred)
+
+func count_in_pool(pred: Callable) -> int:
+	return run.get_symbols_where(pred).size()
+
 # ---- Machine ---------------------------------------------------------------
 func get_reel_rules() -> Array[ReelRules]:
 	var out: Array[ReelRules] = []
@@ -165,15 +194,30 @@ func get_reel_rules() -> Array[ReelRules]:
 		out.append(r)
 	return out
  
+func add_next_turn_rerolls(n: int) -> void:
+	next_turn_reroll_delta = clampi(next_turn_reroll_delta + n, -MAX_NEXT_TURN_REROLL_SWING, MAX_NEXT_TURN_REROLL_SWING)
+	next_turn_rerolls_changed.emit(next_turn_reroll_delta) # TODO: to show player pending change, connect the signal to a small indicator next to the reroll button
+
+func use_reroll() -> void:
+	rerolls_left -= 1
+	this_turn.rerolls_used += 1
 
 # ---- Spin snapshot ---------------------------------------------------------
 func make_battle_context(board: Array[SymbolData]) -> BattleContext:
 	var b := BattleContext.new(board)
+	b.this_turn = this_turn
+	b.last_turn = last_turn
+	
 	b.player_max_hp = run.max_hp
 	b.player_hp = run.hp
 	b.player_shield = player_shield
+	
 	b.boss_max_hp = enemy_max_hp
 	b.boss_hp = enemy_hp
+	b.boss_shield = enemy_shield
+	
+	b.wallet = run.petty_cash
+	
 	b.turn_number = turn_number
 	b.rerolls_left = rerolls_left
 	b.combat = self                         # only on_commit() may mutate through this

@@ -29,6 +29,7 @@ func modify_damage_taken(status: ActiveStatus, amount: int) -> int: return amoun
 func modify_damage_dealt(status: ActiveStatus, amount: int) -> int: return amount
 func modify_rerolls(status: ActiveStatus, rerolls: int) -> int: return rerolls
 func modify_cash_gain(status: ActiveStatus, amount: int) -> int: return amount
+func modify_symbol_cash(_status: ActiveStatus, amount: int) -> int: return amount
 
 ## Machine sabotage: edit the rules for one reel. Preview-safe, like modify_battle.
 func modify_reel_rules(status: ActiveStatus, reel_index: int, rules: ReelRules) -> void: pass

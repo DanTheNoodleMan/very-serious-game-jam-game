@@ -14,11 +14,6 @@ func apply_effect(my_index: int, ctx: BattleContext) -> void:
 		
 	var bonus = buff_amount * departments.size()
 	
-	#ctx.buckets[my_index]["bandwidth"] += bonus
-	#ctx.buckets[my_index]["bandwidth_add"] += bonus
-	#ctx.log_step(my_index, "bandwidth", "+%d (Synergy, +%d for each other distinct department.%%)" % [bonus, buff_amount])
-	
-	# BattleContext's add_stat/mult_stat replaces the 3 lines above, combining them all into one
 	ctx.add_stat(my_index, "bandwidth", bonus, "Synergy")
 
 func get_description() -> String:

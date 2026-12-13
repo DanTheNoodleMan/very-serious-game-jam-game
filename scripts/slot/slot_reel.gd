@@ -13,6 +13,7 @@ signal hover_changed(is_hovered: bool)
 
 var lock_sfx: AudioStream = load("uid://d0xou4xt62a8b")
 
+var _sym_gap := 10
 var _pool: Array = []
 var _flash_rect: ColorRect
 var _spin_coroutine: RefCounted   
@@ -97,9 +98,11 @@ func _ready() -> void:
 		add_child(_lock_icon)      # add as last child = on top
 	
 	# Position it so it perfectly surrounds the 64x64 clip box
-	_border_rect.position = Vector2(-1, -1) # -1 and -1 to take into account the shadow on the new border I made
+	_border_rect.position = Vector2(-5, -5) # -1 and -1 to take into account the shadow on the new border I made
 
-	_border_rect.size = Vector2(sym_size + border_thickness * 2, sym_size + border_thickness * 2)
+	#_border_rect.size = Vector2(sym_size + border_thickness * 2, sym_size + border_thickness * 2) // Calculated fallback
+	_border_rect.size = Vector2(74.0, 74.0)
+
 
 	add_child(_border_rect)
 	

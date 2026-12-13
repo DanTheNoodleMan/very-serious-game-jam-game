@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://dm25ljyta0wa3"]
+
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_mvop8"]
+[ext_resource type="Texture2D" uid="uid://cg8cgkml2rqvw" path="res://assets/symbols/mandatory_fun_pixel.png" id="1_t1f1l"]
+
+[resource]
+script = ExtResource("1_mvop8")
+id = "mandatory_fun"
+symbol_name = "Mandatory Fun"
+icon = ExtResource("1_t1f1l")
+effect_type = 1
+department = 2
+base_bandwidth = 7
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

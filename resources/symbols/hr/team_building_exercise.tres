@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://cw35u61g2chp7"]
+
+[ext_resource type="Texture2D" uid="uid://cy8yvaj6dg867" path="res://assets/symbols/team_building_exercise_pixel.png" id="1_gnisf"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_h0d6y"]
+[ext_resource type="Script" uid="uid://cn517qwbj4rl0" path="res://resources/symbols/symbols_effects/buff_self_by_department_query_roster_effect.gd" id="1_orexj"]
+
+[sub_resource type="Resource" id="Resource_ya4ey"]
+script = ExtResource("1_orexj")
+metadata/_custom_type_script = "uid://cn517qwbj4rl0"
+
+[resource]
+script = ExtResource("1_h0d6y")
+id = "team_building_exercise"
+symbol_name = "Team Building Exercise"
+icon = ExtResource("1_gnisf")
+effect_type = 1
+department = 2
+base_bandwidth = 5
+effect = SubResource("Resource_ya4ey")
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

@@ -89,14 +89,16 @@ func modify_rerolls(n: int) -> int:
 func modify_cash_gain(n: int) -> int:
 	for s in _list: n = s.effect.modify_cash_gain(s, n)
 	return n
-
+func modify_symbol_cash(n: int) -> int:
+	for s in _list: n = s.effect.modify_symbol_cash(s, n)
+	return n
+	
 func modify_battle(ctx: BattleContext) -> void:
 	for s in _list: s.effect.modify_battle(s, ctx)
 
 func modify_damage_taken(amount: int) -> int:
 	for s in _list: amount = s.effect.modify_damage_taken(s, amount)
 	return amount
-
 func modify_damage_dealt(amount: int) -> int:
 	for s in _list: amount = s.effect.modify_damage_dealt(s, amount)
 	return amount

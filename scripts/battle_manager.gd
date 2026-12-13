@@ -58,6 +58,7 @@ var _reward_test := false
 @onready var enemy_area: Control = $EnemyArea
 
 @onready var slot_machine: SlotMachine = $SlotMachine
+@onready var player_machine_bg_2: TextureRect = $PlayerMachineBG2
 
 @onready var pool_roster: Control = %PoolRoster
 @onready var camera: Camera2D = %Camera2D
@@ -86,6 +87,7 @@ func _ready() -> void:
 	combat.passive_damage.connect(_on_passive_damage)
 	combat.popup_requested.connect(_on_popup_requested)
 	run.pool_changed.connect(func(): pool_roster.refresh(run.symbol_pool))
+	run.cash_changed.connect(player_display.update_cash)
 	
 	_play_combat_music()
 	
@@ -94,7 +96,7 @@ func _ready() -> void:
 	
 	enemy_display.setup(combat.enemy)
 	enemy_display.show_name_immediate()
-	player_display.setup(run.hp, run.max_hp)
+	player_display.setup(run.hp, run.max_hp, run.petty_cash)
 	
 	combat_ui.reroll_pressed.connect(_on_reroll_pressed)
 	combat_ui.lock_in_pressed.connect(_on_lock_in_pressed)
@@ -171,12 +173,14 @@ func resolve_player_attack() -> void:
 	var final_symbols: Array[SymbolData] = slot_machine.logic.active_symbols
 	var ctx := combat.make_battle_context(final_symbols)
 	var combo_result = ComboDictionary.calculate(ctx)
+	combat.this_turn.impact_rolled = combo_result["impact"] # in combat context last_turn = this_turn so this ends up being the impact rolled last turn
 	
 	# --- COMMIT PHASE ---
 	# Trigger all "on play" effects (like scaling) once
 	for i in 3:
-		if ctx.board[i] != null and ctx.board[i].effect != null:
-			ctx.board[i].effect.on_commit(i, ctx)
+		if ctx.board[i] == null: continue
+		for e in ctx.board[i].get_effects():
+			e.on_commit(i, ctx)
 	combat.player_statuses.on_lock_in(ctx)
 	await slot_machine.play_popups(ctx.drain_popups())
 	# ------------------------
@@ -195,6 +199,11 @@ func resolve_player_attack() -> void:
 	var enemy_hit := combat.damage_enemy(combo_result["impact"])
 	combat.add_player_shield(combo_result["bandwidth"])
 	combat.heal_player(combo_result["morale"])
+	
+	var spent: int = combo_result["cash_spent"]
+	var gained: int = combo_result["cash_gain"]
+	combat.spend_cash(spent)
+	combat.gain_cash(gained)
 
 	# TODO: probably dont need this or something mre simple
 	if enemy_hit.hp_damage > 0:
@@ -208,6 +217,9 @@ func resolve_player_attack() -> void:
 	if combo_result["morale"] > 0:
 		combat_vfx.spawn_floating_text("[b][color=#55ee77]+" + str(combo_result["morale"]) + " MORALE[/color][/b]",
 		player_center + Vector2(0, -18))
+	if gained > 0:
+		combat_vfx.spawn_floating_text("[b][color=#ffd060]+$%d[/color][/b]" % gained, 
+		player_center + Vector2(0, 0))  # point at your cash counter _cash_popup_pos()
 		
 	SFXManager.play(hit, 0.0, 0.0, -20.0, 1.5, 0.0)
 	await enemy_display.play_hit()  # Wait for hit anim to finish
@@ -440,6 +452,12 @@ func _transition_to_upgrade() -> void:
 	t.parallel().tween_property(slot_machine, "position:y",
 		slot_machine.position.y + 320, 0.4) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		
+		
+	t.parallel().tween_property(player_machine_bg_2, "position:y",
+		player_machine_bg_2.position.y + 320, 0.4) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		
 	t.parallel().tween_property(combat_vfx.combo_label, "position:y",
 		combat_vfx.combo_label.position.y + 320, 0.4) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
@@ -532,7 +550,7 @@ func _on_spin_finished(results: Array[SymbolData]) -> void:
 
 func _on_reroll_pressed() -> void:
 	if current_state != GameState.PLAYER_TURN: return
-	combat.rerolls_left -= 1
+	combat.use_reroll()
 	combat_ui.set_buttons_spinning()
 	current_state = GameState.SPINNING
 	slot_machine.trigger_spin(run.hp)

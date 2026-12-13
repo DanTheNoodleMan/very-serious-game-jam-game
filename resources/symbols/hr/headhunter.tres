@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://btvgk8r6rywri"]
+
+[ext_resource type="Texture2D" uid="uid://dhfd6ioongknd" path="res://assets/symbols/headhunter_pixel.png" id="1_0fik5"]
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_eicxt"]
+[ext_resource type="Script" uid="uid://b80iwgw3dd10u" path="res://resources/symbols/symbols_effects/extra_damage_enemy_HP_threshold_effect.gd" id="1_kx1u0"]
+
+[sub_resource type="Resource" id="Resource_ya4ey"]
+script = ExtResource("1_kx1u0")
+metadata/_custom_type_script = "uid://b80iwgw3dd10u"
+
+[resource]
+script = ExtResource("1_eicxt")
+id = "headhunter"
+symbol_name = "Headhunter"
+icon = ExtResource("1_0fik5")
+department = 2
+base_impact = 6
+effect = SubResource("Resource_ya4ey")
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"

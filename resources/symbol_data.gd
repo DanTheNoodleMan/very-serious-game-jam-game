@@ -1,7 +1,7 @@
 class_name SymbolData extends Resource
 
 enum Rarity { COMMON, UNCOMMON, RARE }
-enum EffectType { DAMAGE, SHIELD, HEAL, MULTIPLIER, UTILITY }
+enum EffectType { DAMAGE, SHIELD, HEAL, UTILITY }
 enum Department { NONE, FINANCE, HR, IT, MANAGEMENT, SALES }
 
 @export var id: String = "roi"
@@ -64,10 +64,16 @@ func clone_for_run() -> SymbolData:
 	if effect != null:
 		# Effects hold upgradable numbers. Copy explicitly so it also works
 		# when an effect is saved as its own .tres file
-		c.effect = effect.duplicate(true) as SymbolEffect
+		c.effect = effect.clone()
 	return c
-	
 
 # Helper functions
 func get_department_name() -> String:
 	return Department.keys()[department]
+
+
+func get_effects() -> Array[SymbolEffect]:
+	if effect == null:
+		var none: Array[SymbolEffect] = []
+		return none
+	return effect.flatten()

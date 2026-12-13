@@ -9,18 +9,23 @@ class_name SymbolEffect extends Resource
 ## Exported number on THIS effect that promotions raise (e.g. base_multiplier). Empty = not upgradable.
 @export var upgrade_property: StringName = &""
 @export var upgrade_step: int = 1
-@export var upgrade_label: String = ""    # shown on the card, e.g. "MULTIPLIER"
+@export var upgrade_label: String = ""
 @export var upgrade_prefix: String = ""   # "×" or "+"
 
-# Runs constantly to preview math for the UI. NEVER permanently change variables here
+## Runs constantly to preview math for the UI. NEVER permanently change variables here
 func apply_effect(my_index: int, ctx: BattleContext) -> void:
 	pass
 
-# Runs ONCE time when the player hits "Lock In"
+## Runs after totals are final (statuses + combo bonus). May only add cash or popups,
+## never change stats, so the order payoffs run in doesn't matter
+func apply_payoff(my_index: int, ctx: BattleContext, totals: Dictionary) -> void:
+	pass
+	
+## Runs ONCE when the player hits "Lock In"
 func on_commit(my_index: int, ctx: BattleContext) -> void:
 	pass
 	
-# Runs ONCE when a reel physically stops spinning
+## Runs ONCE when a reel physically stops spinning
 func on_landed(my_index: int, is_held: bool, ctx: BattleContext) -> void:
 	pass
 
@@ -44,6 +49,18 @@ func get_upgrade_preview() -> String:
 func get_description() -> String:
 	return ""
 
-# Used for the final calculated label
-func get_contextual_label(my_index: int, ctx: BattleContext) -> String:
+# What shows under the reel when it lands (before buffs resolve)
+func get_short_label() -> String:
 	return get_description()
+
+# Used for the final calculated label. Defaults to the base label
+func get_contextual_label(my_index: int, ctx: BattleContext) -> String:
+	return get_short_label()
+
+
+func flatten() -> Array[SymbolEffect]:
+	var out: Array[SymbolEffect] = [self]
+	return out
+
+func clone() -> SymbolEffect:
+	return duplicate(true) as SymbolEffect

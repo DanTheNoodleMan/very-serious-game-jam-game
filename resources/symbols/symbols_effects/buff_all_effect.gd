@@ -20,12 +20,15 @@ func apply_effect(my_index: int, ctx: BattleContext) -> void:
 				ctx.add_stat(i, "morale", buff_amount, "Buff All")
 				applied = true
 			
-			if not applied and ctx.board[i].effect_type == SymbolData.EffectType.MULTIPLIER:
+			if not applied and ctx.board[i].effect_type == SymbolData.EffectType.UTILITY:
 				ctx.buckets[i]["multiplier_bonus"] += buff_amount
 
 func get_description() -> String:
 	return "[b][color=#ffd060]+" + str(buff_amount) + " ALL[/color][/b]"
 
+func get_short_label() -> String:
+	return "[b][color=#ffd060]+" + str(buff_amount) + " ALL[/color][/b]"
+	
 func get_contextual_label(my_index: int, ctx: BattleContext) -> String:
 	var has_any_target: bool = false
 	for i in 3:

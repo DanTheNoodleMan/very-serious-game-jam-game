@@ -12,10 +12,23 @@ var status_sources: Array[StatusContainer] = []
 var player_max_hp: int = 0
 var player_hp: int = 0
 var player_shield: int = 0
+
 var boss_max_hp: int = 0
 var boss_hp: int = 0
+var boss_shield: int = 0
+
 var turn_number: int = 0
 var rerolls_left: int = 0
+
+var wallet: int = 0       # snapshot of run.petty_cash
+var cash_gain: int = 0
+var cash_spent: int = 0
+var cash_by_index := {}   # reel -> gain, for commit popups
+
+# fallbacks so tests without a combatcontext work:
+var this_turn := TurnStats.new()
+var last_turn := TurnStats.new()
+var pool_fallback: Array[SymbolData] = []
 
 func _init(_board: Array[SymbolData]):
 	board = _board
@@ -35,6 +48,19 @@ func _init(_board: Array[SymbolData]):
 
 func log_step(index: int, stat: String, text: String) -> void:
 	stat_logs[index][stat].append(text)
+
+func get_stat(index: int, stat: String) -> int:
+	return buckets[index][stat]
+
+func gain_cash(amount: int, index: int) -> void:
+	if amount == 0: return
+	cash_gain += amount
+	cash_by_index[index] = cash_by_index.get(index, 0) + amount
+
+func spend_up_to(amount: int) -> int:
+	var n := clampi(wallet - cash_spent, 0, amount)
+	cash_spent += n
+	return n
 
 func add_stat(index: int, stat: String, amount: int, source: String) -> void:
 	if amount == 0: return
@@ -57,6 +83,12 @@ func scale_symbol(index: int, stat: String, amount: int, source: String, permane
 		sym.set(prop, sym.get(prop) + amount)
 	else:
 		combat.add_symbol_bonus(sym, stat, amount, source)
+
+func get_pool_where(pred: Callable) -> Array[SymbolData]:
+	if combat == null:
+		return pool_fallback.filter(pred)  
+	return combat.get_pool_where(pred)
+
 
 func popup(index: int, text: String, style: ReelPopup.Style = ReelPopup.Style.BUFF) -> void:
 	popups.append(ReelPopup.new(index, text, style))

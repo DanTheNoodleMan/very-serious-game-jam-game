@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SymbolData" format=3 uid="uid://cy3b7fe0xs51a"]
+
+[ext_resource type="Script" uid="uid://b6y6l2gtrmxlo" path="res://resources/symbol_data.gd" id="1_22s4u"]
+[ext_resource type="Texture2D" uid="uid://cff2mdjmh5xhy" path="res://assets/symbols/water_cooler_gossip_pixel.png" id="1_428fi"]
+[ext_resource type="Script" uid="uid://eo0spxsgul6y" path="res://resources/symbols/symbols_effects/next_turn_rerolls_effect.gd" id="1_f78nr"]
+
+[sub_resource type="Resource" id="Resource_428fi"]
+script = ExtResource("1_f78nr")
+amount = 1
+metadata/_custom_type_script = "uid://eo0spxsgul6y"
+
+[resource]
+script = ExtResource("1_22s4u")
+id = "water_cooler_gossip"
+symbol_name = "Water Cooler Gossip"
+icon = ExtResource("1_428fi")
+effect_type = 2
+department = 2
+base_morale = 2
+effect = SubResource("Resource_428fi")
+metadata/_custom_type_script = "uid://b6y6l2gtrmxlo"
